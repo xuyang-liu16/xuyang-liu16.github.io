@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
+    - cron: '47 3,9,15,21 * * *'
 
 permissions:
   contents: read
@@ -13,8 +14,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check_freshness:
+    name: Check whether a scheduled retry is needed
+    if: ${{ github.event.schedule == '47 3,9,15,21 * * *' }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      stale: ${{ steps.freshness.outputs.stale }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: google-scholar-stats
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check published citation timestamp
+        id: freshness
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          data = json.loads(Path("gs_data.json").read_text())
+          updated = datetime.fromisoformat(data["updated"])
+          stale = datetime.now(timezone.utc) - updated >= timedelta(hours=6)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"stale={str(stale).lower()}", file=output)
+          print(f"Last successful update: {updated.isoformat()}. Retry needed: {stale}.")
+          PY
+
   collect:
     name: Collect Scholar data (attempt ${{ matrix.attempt }})
+    needs: check_freshness
+    if: ${{ !cancelled() && (needs.check_freshness.result == 'skipped' || needs.check_freshness.outputs.stale == 'true') }}
     strategy:
       fail-fast: false
       matrix:
@@ -50,7 +85,7 @@ jobs:
   publish:
     name: Publish verified citation data
     needs: collect
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.collect.result != 'skipped' }}
     runs-on: ubuntu-slim
     timeout-minutes: 5
     permissions:
