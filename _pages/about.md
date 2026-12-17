@@ -678,12 +678,11 @@ Full publications are on my [Google Scholar](https://scholar.google.com/citation
 </style>
 
 <div class="pub-filters" id="pub-filters" aria-label="Publication filters">
-  <button type="button" class="pub-filter-btn" data-filter="all">All</button>
-  <button type="button" class="pub-filter-btn is-active" data-filter="first-author">Core</button>
+  <button type="button" class="pub-filter-btn is-active" data-filter="selected" aria-pressed="true">Selected</button>
   <button type="button" class="pub-filter-btn" data-filter="physical-first">First</button>
 </div>
 
-<div class="pub-highlight" id="pub-highlight">🚩 Highlight: ICLR: 4, ICML: 1, NeurIPS: 4, CVPR: 4, AAAI: 3, MM: 2, EMNLP: 1, ECCV: 1.</div>
+<!-- <div class="pub-highlight" id="pub-highlight">🚩 Highlight: ICLR: 4, ICML: 1, NeurIPS: 4, CVPR: 4, AAAI: 3, MM: 2, EMNLP: 1, ECCV: 1.</div> -->
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
@@ -770,8 +769,9 @@ Full publications are on my [Google Scholar](https://scholar.google.com/citation
         section.items.forEach(function (item) {
           var marker = item.querySelector(".pub-marker");
           var isFirstAuthor = marker && marker.getAttribute("data-first-author") === "true";
+          var isSelected = isFirstAuthor || (marker && marker.getAttribute("data-selected") === "true");
           var isPhysicalFirst = marker && marker.getAttribute("data-physical-first") === "true";
-          var shouldShow = filter === "all" || (filter === "first-author" && isFirstAuthor) || (filter === "physical-first" && isPhysicalFirst);
+          var shouldShow = (filter === "selected" && isSelected) || (filter === "physical-first" && isPhysicalFirst);
 
           var wasHidden = item.classList.contains("is-hidden");
 
@@ -802,7 +802,7 @@ Full publications are on my [Google Scholar](https://scholar.google.com/citation
       });
     });
 
-    applyFilter("first-author");
+    applyFilter("selected");
   });
 </script>
 
@@ -841,7 +841,7 @@ Full publications are on my [Google Scholar](https://scholar.google.com/citation
 
 <a href="https://ojs.aaai.org/index.php/AAAI/article/view/42460" target="_blank"><img src="https://img.shields.io/badge/AAAI-2026-blue?style=flat-square"></a><span class="pub-marker" data-first-author="true" data-physical-first="false" aria-hidden="true"></span> Yuhang Han<sup>\*</sup>, <u>Xuyang Liu</u><sup>\*</sup>, Zihan Zhang, Pengxiang Ding, Junjie Chen, Donglin Wang, Honggang Chen, Qingsen Yan, Siteng Huang, &quot;**Filter, Correlate, Compress: Training-Free Token Reduction for MLLM Acceleration**&quot;. In *Proceedings of the 40th AAAI Conference on Artificial Intelligence*, 2026. [[paper](https://arxiv.org/pdf/2411.17686)] [[page](https://ficoco-accelerate.github.io/)] [[code](https://github.com/kawhiiiileo/FiCoCo)][[poster](/files/AAAI-2026-Poster-FiCoCo.pdf)] <a class='paper_citations_badges' data='9VhMC1QAAAAJ:cFHS6HbyZ2cC' href="" target="_blank"></a> <a href="https://github.com/kawhiiiileo/FiCoCo" target="_blank"><img src="https://img.shields.io/github/stars/kawhiiiileo/FiCoCo?style=social"></a>
 
-<a href="https://ojs.aaai.org/index.php/AAAI/article/view/40606" target="_blank"><img src="https://img.shields.io/badge/AAAI-2026-blue?style=flat-square"></a><span class="pub-marker" data-first-author="false" data-physical-first="false" aria-hidden="true"></span> Fei Tang, Zhangxuan Gu, Zhengxi Lu, <u>Xuyang Liu</u>, Shuheng Shen, Changhua Meng, Wen Wang, Wenqi Zhang, Yongliang Shen, Weiming Lu, Jun Xiao, Yueting Zhuang, &quot;**GUI-G<sup>2</sup>: Gaussian Reward Modeling for GUI Grounding**&quot;. In *Proceedings of the 40th AAAI Conference on Artificial Intelligence*, 2026. [[paper](https://arxiv.org/pdf/2507.15846)] [[code](https://github.com/zju-real/GUI-G2)] [[huggingface paper](https://huggingface.co/papers/2507.15846)] [[page](https://zju-real.github.io/GUI-G2)] [[机器之心](https://mp.weixin.qq.com/s/DRMtB-o9X_CzEFGkxw0Ycw)] <a class='paper_citations_badges' data='9VhMC1QAAAAJ:ns9cj8rnVeAC' href="" target="_blank"></a> <a href="https://github.com/zju-real/GUI-G2" target="_blank"><img src="https://img.shields.io/github/stars/zju-real/GUI-G2?style=social"></a>
+<a href="https://ojs.aaai.org/index.php/AAAI/article/view/40606" target="_blank"><img src="https://img.shields.io/badge/AAAI-2026-blue?style=flat-square"></a><span class="pub-marker" data-first-author="false" data-physical-first="false" data-selected="true" aria-hidden="true"></span> Fei Tang, Zhangxuan Gu, Zhengxi Lu, <u>Xuyang Liu</u>, Shuheng Shen, Changhua Meng, Wen Wang, Wenqi Zhang, Yongliang Shen, Weiming Lu, Jun Xiao, Yueting Zhuang, &quot;**GUI-G<sup>2</sup>: Gaussian Reward Modeling for GUI Grounding**&quot;. In *Proceedings of the 40th AAAI Conference on Artificial Intelligence*, 2026. [[paper](https://arxiv.org/pdf/2507.15846)] [[code](https://github.com/zju-real/GUI-G2)] [[huggingface paper](https://huggingface.co/papers/2507.15846)] [[page](https://zju-real.github.io/GUI-G2)] [[机器之心](https://mp.weixin.qq.com/s/DRMtB-o9X_CzEFGkxw0Ycw)] <a class='paper_citations_badges' data='9VhMC1QAAAAJ:ns9cj8rnVeAC' href="" target="_blank"></a> <a href="https://github.com/zju-real/GUI-G2" target="_blank"><img src="https://img.shields.io/github/stars/zju-real/GUI-G2?style=social"></a>
 
 <a href="https://aclanthology.org/2025.emnlp-main.98/" target="_blank"><img src="https://img.shields.io/badge/EMNLP-2025-blue?style=flat-square"></a><span class="pub-marker" data-first-author="true" data-physical-first="true" aria-hidden="true"></span> <u>Xuyang Liu</u><sup>\*</sup>, Yiyu Wang<sup>\*</sup>, Junpeng Ma, Linfeng Zhang, &quot;**Video Compression Commander: Plug-and-Play Inference Acceleration for Video Large Language Models**&quot;. In *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP)*, 2025. [[paper](https://arxiv.org/pdf/2505.14454)] [[code](https://github.com/xuyang-liu16/VidCom2)] [[page](https://xuyang-liu16.github.io/VidCom2/)] [[Xiaohongshu](http://xhslink.com/o/7SMiHSgXFFU)] [[机器之心](https://www.jiqizhixin.com/articles/2025-12-15-6)] [[PaperWeekly](https://mp.weixin.qq.com/s/hQhEPlBWd4noVGSOWT4_XQ)] [[slides](/files/EMNLP-2025-main-262.pdf)] [[poster](/files/EMNLP-2025-main-262-Poster.pdf)] [[video](https://underline.io/events/502/posters/20833/poster/129850-video-compression-commander-plug-and-play-inference-acceleration-for-video-large-language-models)] <a class='paper_citations_badges' data='9VhMC1QAAAAJ:1sJd4Hv_s6UC' href="" target="_blank"></a> <a href="https://github.com/xuyang-liu16/VidCom2" target="_blank"><img src="https://img.shields.io/github/stars/xuyang-liu16/VidCom2?style=social"></a>
 
@@ -875,21 +875,17 @@ Full publications are on my [Google Scholar](https://scholar.google.com/citation
 
 
 
-<h3 class="pub-section-heading">Preprints & Under Submission</h3>
-
-<a href="https://arxiv.org/abs/2611.36226" target="_blank"><img src="https://img.shields.io/badge/arXiv-2611.36226-B31B1B?style=flat-square" alt="arXiv 2611.36226"></a><span class="pub-marker" data-first-author="false" data-physical-first="false" aria-hidden="true"></span> Bairui Li, Xinyu Wei, <u>Xuyang Liu</u>, Jinrui Zhang, Zhiyuan Qi, Zeqing Wang, Wentong Li, Lei Zhang, &quot;**Sparsity-Adaptive Mixture-of-Depth for Efficient Vision-Language Models**&quot;. *arXiv:2611.36226*, 2026. [[paper](https://arxiv.org/pdf/2611.36226)] [[code](https://github.com/PolyU-VCLab/SA-MoD)] [[model](https://huggingface.co/VCLab-PolyU/SA-MoD)] [[data](https://huggingface.co/datasets/VCLab-PolyU/SA-MoD-41K)]
-
-<a href="https://arxiv.org/abs/2611.26427" target="_blank"><img src="https://img.shields.io/badge/arXiv-2611.26427-B31B1B?style=flat-square" alt="arXiv 2611.26427"></a><span class="pub-marker" data-first-author="true" data-physical-first="true" aria-hidden="true"></span> <u>Xuyang Liu</u><sup>\*</sup>, Chenwen Lu<sup>\*</sup>, Junxi Wang, Siyu Ren, Xinying Lin, Siteng Huang, Hongli Sun, Linfeng Zhang, Honggang Chen, &quot;**MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory Management**&quot;. *arXiv:2611.26427*, 2026. [[paper](https://arxiv.org/pdf/2611.26427)] [[code](https://github.com/xuyang-liu16/MemFolder)]
-
-<a href="https://arxiv.org/abs/2611.15789" target="_blank"><img src="https://img.shields.io/badge/arXiv-2611.15789-B31B1B?style=flat-square" alt="arXiv 2611.15789"></a><span class="pub-marker" data-first-author="false" data-physical-first="false" aria-hidden="true"></span> Yuzhe Chen, Muxi Diao, Lele Yang, Wenbin Xu, <u>Xuyang Liu</u>, Qile Su, and 16 more authors, &quot;**VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender**&quot;. *arXiv:2611.15789*, 2026. [[paper](https://arxiv.org/pdf/2611.15789)] [[code](https://github.com/vibeprevisbench/vibeprevisbench)] [[page](https://vibeprevisbench.github.io/)] [[Hugging Face](https://huggingface.co/datasets/AidanYuzhe/vibeprevisbench)]
-
-<a href="https://arxiv.org/abs/2611.13855" target="_blank"><img src="https://img.shields.io/badge/arXiv-2611.13855-B31B1B?style=flat-square" alt="arXiv 2611.13855"></a><span class="pub-marker" data-first-author="false" data-physical-first="false" aria-hidden="true"></span> Ruize Zheng, <u>Xuyang Liu</u>, Siyu Ren, Xiaobing Tu, Yinggui Wang, Jinkui Ren, Xiantao Zhang, Linfeng Zhang, &quot;**Beyond Passive Imitation: On-Policy Mid-Training Distillation for Language Models**&quot;. *arXiv:2611.13855*, 2026. [[paper](https://arxiv.org/pdf/2611.13855)] [[code](https://github.com/ShuidiH2O/OPMD)]
+<h3 class="pub-section-heading">Preprints</h3>
 
 <a href="https://arxiv.org/abs/2610.18829" target="_blank"><img src="https://img.shields.io/badge/arXiv-2610.18829-B31B1B?style=flat-square" alt="arXiv 2610.18829"></a><span class="pub-marker" data-first-author="true" data-physical-first="true" aria-hidden="true"></span> <u>Xuyang Liu</u>, Shihao Wang, Xinyu Wei, Minghan Li, Zeqing Wang, Zuhao Yang, Zichen Wen, Lei Zhang, &quot;**OmniCompass: A Holistic Benchmark for Omni-Modal Video Grounding and Understanding**&quot;. *arXiv:2610.18829*, 2026. [[paper](https://arxiv.org/pdf/2610.18829)] [[code](https://github.com/PolyU-VCLab/OmniCompass)] [[page](https://omnicompass.netlify.app/)] [[Hugging Face](https://huggingface.co/datasets/VCLab-PolyU/OmniCompass)] [[ModelScope](https://modelscope.cn/datasets/liuxuyang16/OmniCompass)] [[leaderboard](https://omnicompass.netlify.app/#leaderboard)] <a href="https://github.com/PolyU-VCLab/OmniCompass" target="_blank"><img src="https://img.shields.io/github/stars/PolyU-VCLab/OmniCompass?style=social" alt="GitHub stars for PolyU-VCLab/OmniCompass"></a>
 
-<a href="https://arxiv.org/abs/2505.19147" target="_blank"><img src="https://img.shields.io/badge/arXiv-2505.19147-B31B1B?style=flat-square"></a><span class="pub-marker" data-first-author="true" data-physical-first="true" aria-hidden="true"></span> <u>Xuyang Liu</u><sup>\*</sup>, Zichen Wen<sup>\*</sup>, Shaobo Wang<sup>\*</sup>, Junjie Chen, Zhishan Tao, and 10 more authors, &quot;**Shifting AI Efficiency From Model-Centric to Data-Centric Compression**&quot;. *arXiv:2505.19147*, 2025. [[paper](https://arxiv.org/pdf/2505.19147)] [[project](https://github.com/xuyang-liu16/Awesome-Token-level-Model-Compression)] [[huggingface paper](https://huggingface.co/papers/2505.19147)] <a class='paper_citations_badges' data='9VhMC1QAAAAJ:hMod-77fHWUC' href="" target="_blank"></a> <a href="https://github.com/xuyang-liu16/Awesome-Token-level-Model-Compression" target="_blank"><img src="https://img.shields.io/github/stars/xuyang-liu16/Awesome-Token-level-Model-Compression?style=social"></a>
+<a href="https://arxiv.org/abs/2611.26427" target="_blank"><img src="https://img.shields.io/badge/arXiv-2611.26427-B31B1B?style=flat-square" alt="arXiv 2611.26427"></a><span class="pub-marker" data-first-author="true" data-physical-first="true" aria-hidden="true"></span> <u>Xuyang Liu</u><sup>\*</sup>, Chenwen Lu<sup>\*</sup>, Junxi Wang, Siyu Ren, Xinying Lin, Siteng Huang, Hongli Sun, Linfeng Zhang, Honggang Chen, &quot;**MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory Management**&quot;. *arXiv:2611.26427*, 2026. [[paper](https://arxiv.org/pdf/2611.26427)] [[code](https://github.com/xuyang-liu16/MemFolder)]
 
+<a href="https://arxiv.org/abs/2612.20330" target="_blank"><img src="https://img.shields.io/badge/arXiv-2612.20330-B31B1B?style=flat-square" alt="arXiv 2612.20330"></a><span class="pub-marker" data-first-author="false" data-physical-first="false" data-selected="true" aria-hidden="true"></span> Zeqing Wang, Xinyu Wei, <u>Xuyang Liu</u>, Shihao Wang, Kangrui Cen, Bairui Li, Lei Zhang, &quot;**VRef-STG: Precise Spatio-Temporal Grounding with Visual Reference**&quot;. *arXiv:2612.20330*, 2026. [[paper](https://arxiv.org/pdf/2612.20330)] [[code](https://github.com/PolyU-VCLab/VRef-STG)] [[page](https://polyu-vclab.github.io/VRef-STG/)] [[dataset](https://www.modelscope.cn/datasets/naptmn/VRef-STG-55K)] [[benchmark](https://www.modelscope.cn/datasets/naptmn/VRef-STG-Bench)]
 
+<a href="https://arxiv.org/abs/2611.36226" target="_blank"><img src="https://img.shields.io/badge/arXiv-2611.36226-B31B1B?style=flat-square" alt="arXiv 2611.36226"></a><span class="pub-marker" data-first-author="false" data-physical-first="false" data-selected="true" aria-hidden="true"></span> Bairui Li, Xinyu Wei, <u>Xuyang Liu</u>, Jinrui Zhang, Zhiyuan Qi, Zeqing Wang, Wentong Li, Lei Zhang, &quot;**Sparsity-Adaptive Mixture-of-Depth for Efficient Vision-Language Models**&quot;. *arXiv:2611.36226*, 2026. [[paper](https://arxiv.org/pdf/2611.36226)] [[code](https://github.com/PolyU-VCLab/SA-MoD)] [[model](https://huggingface.co/VCLab-PolyU/SA-MoD)] [[data](https://huggingface.co/datasets/VCLab-PolyU/SA-MoD-41K)]
+
+<a href="https://arxiv.org/abs/2611.15789" target="_blank"><img src="https://img.shields.io/badge/arXiv-2611.15789-B31B1B?style=flat-square" alt="arXiv 2611.15789"></a><span class="pub-marker" data-first-author="false" data-physical-first="false" data-selected="true" aria-hidden="true"></span> Yuzhe Chen, Muxi Diao, Lele Yang, Wenbin Xu, <u>Xuyang Liu</u>, Qile Su, and 16 more authors, &quot;**VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender**&quot;. *arXiv:2611.15789*, 2026. [[paper](https://arxiv.org/pdf/2611.15789)] [[code](https://github.com/vibeprevisbench/vibeprevisbench)] [[page](https://vibeprevisbench.github.io/)] [[Hugging Face](https://huggingface.co/datasets/AidanYuzhe/vibeprevisbench)]
 
 <h3 class="pub-section-heading">Thesis</h3>
 
@@ -967,6 +963,7 @@ Full publications are on my [Google Scholar](https://scholar.google.com/citation
   <li>International Conference on Learning Representations (<a href="https://iclr.cc/">ICLR</a>)</li>
   <li>International Conference on Machine Learning (<a href="https://icml.cc/">ICML</a>)</li>
   <li>Advances in Neural Information Processing Systems (<a href="https://neurips.cc/">NeurIPS</a>)</li>
+  <li>IEEE / CVF Computer Vision and Pattern Recognition Conference (<a href="https://cvpr.thecvf.com/">CVPR</a>)</li>
   <li>Annual Meeting of the Association for Computational Linguistics (<a href="https://aclanthology.org/venues/acl/">ACL</a>)</li>
   <li>AAAI Conference on Artificial Intelligence (<a href="https://aaai.org/conference/aaai/">AAAI</a>)</li>
   <li>ACM International Conference on Multimedia (<a href="https://2024.acmmm.org/">MM</a>)</li>
